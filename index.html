@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direkt. — IT Jobs in Ireland, No Middleman</title>
+  <meta name="description"
+    content="Find your next IT role in Ireland directly from the source. No easy apply, no black holes, no noise. Every listing links to official careers pages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF7;
+      --text: #0f0f0f;
+      --accent: #5cb85c;
+      --accent-soft: rgba(92, 184, 92, 0.1);
+      --muted: #666666;
+      --white: #ffffff;
+      --border: #e8e8e3;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      --font-serif: 'Fraunces', serif;
+      --font-sans: 'DM Sans', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s;
+      mix-blend-mode: multiply;
+      opacity: 0.6;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .cursor {
+        display: none;
+      }
+    }
+
+    .cursor.expand {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+    }
+
+    /* Navigation */
+    nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta-wrapper {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-pill {
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(92, 184, 92, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 10rem 5% 0;
+      text-align: center;
+      background: linear-gradient(to bottom, #FAFAF7 0%, #FAFAF7 40%, #f4f4f0 100%);
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      z-index: 2;
+    }
+
+    .hero-tagline {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-subheadline {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* Search Bar */
+    .hero-search {
+      background: var(--white);
+      padding: 0.5rem;
+      border-radius: 100px;
+      display: flex;
+      gap: 0.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .search-input-group {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .search-input-group:last-of-type {
+      border-right: none;
+    }
+
+    .search-input-group span {
+      margin-right: 0.75rem;
+      font-size: 1.2rem;
+    }
+
+    .hero-search input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      padding: 0.75rem 0;
+      color: var(--text);
+    }
+
+    .hero-search input::placeholder {
+      color: #aaa;
+    }
+
+    .hero-search .btn-pill {
+      padding: 0 2.5rem;
+      height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .listing-counter {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    .listing-counter span {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Landscape Illustration */
+    .hero-landscape {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 300px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Fallback Illustration using SVG/CSS */
+    .landscape-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Marquee */
+    .marquee-section {
+      padding: 3rem 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 5rem;
+      animation: marquee 40s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-item {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 1.1rem;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Jobs Section */
+    .jobs-section {
+      padding: 6rem 5%;
+      background: #f8f8f5;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .section-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .job-card {
+      background: var(--white);
+      padding: 1rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .job-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+    }
+
+    .job-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .job-logo-container {
+      width: 48px;
+      height: 48px;
+    }
+
+    .job-logo {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      object-fit: contain;
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .job-logo-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .save-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .save-btn:hover {
+      background: #f8f8f5;
+      color: var(--text);
+    }
+
+    .job-company-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .job-company {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .job-date {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 400;
+      font-family: "DM Sans";
+    }
+
+    .job-title {
+      font-family: var(--font-sans);
+      /* Matching the cleaner look of the image */
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .job-tag {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.75rem;
+      background: #f3f3f1;
+      border-radius: 6px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .job-card-footer {
+      margin-top: auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .job-location {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .apply-btn {
+      background: #0f0f0f;
+      color: var(--white);
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: transform 0.2s;
+    }
+
+    .apply-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Comparison Section */
+    .comparison-section {
+      padding: 8rem 5%;
+      background: var(--bg);
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (min-width: 968px) {
+      .comparison-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+    }
+
+    .comparison-content h2 {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      margin-bottom: 2rem;
+      line-height: 1.1;
+    }
+
+    .comparison-list {
+      list-style: none;
+    }
+
+    .comparison-item {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .comparison-item .icon {
+      width: 48px;
+      height: 48px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--card-shadow);
+      font-size: 1.25rem;
+    }
+
+    .comparison-item h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .comparison-item p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      padding: 8rem 5%;
+      background: #fdfdfc;
+      text-align: center;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+
+    .step-card {
+      padding: 2rem;
+    }
+
+    .step-number {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      color: var(--accent-soft);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .step-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .step-card p {
+      color: var(--muted);
+    }
+
+    /* Footer CTA */
+    .footer-cta {
+      padding: 10rem 5%;
+      text-align: center;
+      background: linear-gradient(to top, #f0f0ed 0%, var(--bg) 100%);
+    }
+
+    .footer-cta h2 {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 5%;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      text-align: center;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      footer {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    /* Responsive Adjustments */
+    @media (max-width: 968px) {
+      .hero {
+        padding-top: 8rem;
+        min-height: auto;
+        padding-bottom: 5rem;
+      }
+
+      .hero-headline {
+        font-size: 2.8rem;
+      }
+
+      .hero-search {
+        flex-direction: column;
+        border-radius: 24px;
+        padding: 1rem;
+        gap: 0;
+      }
+
+      .search-input-group {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 0.75rem 1rem;
+        width: 100%;
+      }
+
+      .hero-search .btn-pill {
+        width: 100%;
+        margin-top: 1rem;
+        padding: 1.25rem;
+      }
+
+      .how-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .footer-cta h2 {
+        font-size: 2.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .jobs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .comparison-content h2 {
+        font-size: 2.4rem;
+      }
+
+      .comparison-content {
+        padding: 2rem !important;
+      }
+
+      .hero-landscape {
+        height: 200px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-headline {
+        font-size: 2.2rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .job-card {
+        padding: 1rem;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    /* Loader */
+    .jobs-loading {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem;
+      color: var(--muted);
+    }
+
+    .jobs-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+    }
+
+    .jobs-error {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem;
+      color: #d9534f;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+
+  <nav>
+    <a href="#" class="logo">Direkt.</a>
+    <div class="nav-links">
+      <a href="#jobs">Browse Jobs</a>
+      <a href="#how">How it Works</a>
+      <a href="#problem">The Problem</a>
+    </div>
+    <div class="nav-cta-wrapper">
+      <a href="#jobs" class="btn-pill">Find a Role</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tagline">IT Jobs in Ireland — Direct from the Source</span>
+      <h1 class="hero-headline">Find Your Next Role. <br><em>No Middleman.</em></h1>
+      <p class="hero-subheadline">
+        Every listing links directly to the company's official careers page. No easy apply, no black holes, no noise.
+      </p>
+
+      <div class="hero-search">
+        <div class="search-input-group">
+          <span>🔍</span>
+          <input type="text" id="role-search" placeholder="Job title or keywords">
+        </div>
+        <div class="search-input-group">
+          <span>📍</span>
+          <input type="text" id="location-search" placeholder="Dublin, Remote, Cork...">
+        </div>
+        <button class="btn-pill" onclick="triggerSearch()">Search</button>
+      </div>
+
+      <div class="listing-counter" id="listing-counter">
+        <span id="nav-count">0</span> live listings updated in real-time
+      </div>
+    </div>
+
+    <!-- Irish Landscape Illustration Bleeding from bottom -->
+    <div class="hero-landscape">
+      <svg class="landscape-svg" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="xMidYMax slice">
+        <path fill="#5cb85c" fill-opacity="0.1"
+          d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,213.3C672,224,768,224,864,202.7C960,181,1056,139,1152,133.3C1248,128,1344,160,1392,176L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
+        </path>
+        <path fill="#5cb85c" fill-opacity="0.05"
+          d="M0,160L48,170.7C96,181,192,203,288,197.3C384,192,480,160,576,144C672,128,768,128,864,138.7C960,149,1056,171,1152,170.7C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
+        </path>
+        <path fill="#5cb85c" fill-opacity="0.15"
+          d="M0,288L48,272C96,256,192,224,288,213.3C384,203,480,213,576,202.7C672,192,768,160,864,144C960,128,1056,128,1152,138.7C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
+        </path>
+        <!-- Skyline silhouette -->
+        <rect x="200" y="220" width="40" height="100" fill="#0f0f0f" fill-opacity="0.03" />
+        <rect x="250" y="180" width="30" height="140" fill="#0f0f0f" fill-opacity="0.03" />
+        <rect x="290" y="240" width="20" height="80" fill="#0f0f0f" fill-opacity="0.03" />
+        <rect x="1000" y="190" width="50" height="130" fill="#0f0f0f" fill-opacity="0.03" />
+        <rect x="1060" y="210" width="35" height="110" fill="#0f0f0f" fill-opacity="0.03" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span class="marquee-item">Google Ireland</span>
+      <span class="marquee-item">Meta Dublin</span>
+      <span class="marquee-item">Stripe</span>
+      <span class="marquee-item">HubSpot</span>
+      <span class="marquee-item">Workday</span>
+      <span class="marquee-item">Microsoft</span>
+      <span class="marquee-item">Salesforce</span>
+      <span class="marquee-item">Intercom</span>
+      <span class="marquee-item">Amazon Web Services</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="marquee-item">Google Ireland</span>
+      <span class="marquee-item">Meta Dublin</span>
+      <span class="marquee-item">Stripe</span>
+      <span class="marquee-item">HubSpot</span>
+      <span class="marquee-item">Workday</span>
+      <span class="marquee-item">Microsoft</span>
+      <span class="marquee-item">Salesforce</span>
+      <span class="marquee-item">Intercom</span>
+      <span class="marquee-item">Amazon Web Services</span>
+    </div>
+  </div>
+
+  <!-- JOBS LISTINGS -->
+  <section class="jobs-section" id="jobs">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Latest Opportunities</h2>
+        <p class="listing-counter" id="results-count">Loading live listings...</p>
+      </div>
+      <div class="filters" style="display: flex; gap: 1rem;">
+        <button class="btn-pill" style="background: transparent; color: var(--text); border: 1px solid var(--border);"
+          id="clear-filters">Clear All</button>
+      </div>
+    </div>
+
+    <div class="jobs-grid" id="jobs-grid">
+      <div class="jobs-loading">Fetching live listings...</div>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="comparison-section" id="problem">
+    <div class="comparison-grid">
+      <div class="comparison-content">
+        <h2>The Noise vs. <br>The Source</h2>
+        <p style="color: var(--muted); margin-bottom: 2rem;">Other job boards want your data. We just want you to get
+          hired.</p>
+
+        <div class="comparison-list">
+          <div class="comparison-item">
+            <div class="icon" style="color: #d9534f;">✕</div>
+            <div>
+              <h4>"Easy Apply" Black Holes</h4>
+              <p>Applications that vanish into thin air without ever reaching a human.</p>
+            </div>
+          </div>
+          <div class="comparison-item">
+            <div class="icon" style="color: #d9534f;">✕</div>
+            <div>
+              <h4>Expired Listings</h4>
+              <p>Ghost posts for roles that were filled months ago.</p>
+            </div>
+          </div>
+          <div class="comparison-item">
+            <div class="icon" style="color: #d9534f;">✕</div>
+            <div>
+              <h4>Duplicate Spam</h4>
+              <p>The same role posted five times by different agencies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="comparison-content"
+        style="background: var(--white); padding: 3rem; border-radius: 20px; box-shadow: var(--card-shadow);">
+        <span style="color: var(--accent); font-weight: 700; margin-bottom: 1rem; display: block;">THE DIREKT WAY</span>
+        <div class="comparison-list">
+          <div class="comparison-item">
+            <div class="icon" style="color: var(--accent);">✓</div>
+            <div>
+              <h4>Verified Source Links</h4>
+              <p>Every single link goes to the official company careers portal.</p>
+            </div>
+          </div>
+          <div class="comparison-item">
+            <div class="icon" style="color: var(--accent);">✓</div>
+            <div>
+              <h4>Real-Time Accuracy</h4>
+              <p>If the role is gone from their site, it's gone from ours. Instantly.</p>
+            </div>
+          </div>
+          <div class="comparison-item">
+            <div class="icon" style="color: var(--accent);">✓</div>
+            <div>
+              <h4>Zero Data Mining</h4>
+              <p>No accounts, no CV uploads, no recruiter spam. Just jobs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works" id="how">
+    <h2 class="section-title">How It Works</h2>
+    <p style="color: var(--muted);">Simple by design. Effective by nature.</p>
+
+    <div class="how-grid">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <h3>Search</h3>
+        <p>Filter by role or location. Find verified IT positions across Ireland's top companies.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <h3>Direct Link</h3>
+        <p>Click the job card and go straight to the company's official careers page.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <h3>Apply Properly</h3>
+        <p>Submit your application directly to their ATS. No middleman, no delay.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="footer-cta">
+    <h2>Ready to apply for real?</h2>
+    <p style="color: var(--muted); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+      Join thousands of Irish tech professionals who have found their roles without the job board noise.
+    </p>
+    <a href="#jobs" class="btn-pill" style="padding: 1.2rem 3rem; font-size: 1.1rem;">Browse 247 Live Listings</a>
+  </section>
+
+  <footer>
+    <a href="#" class="logo">Direkt.</a>
+    <div class="footer-links">
+      <a href="#jobs" style="text-decoration: none; color: var(--muted);">Jobs</a>
+      <a href="#how" style="text-decoration: none; color: var(--muted);">How it works</a>
+      <a href="mailto:hello@direkt.ie" style="text-decoration: none; color: var(--muted);">Contact</a>
+    </div>
+    <div class="copyright">
+      &copy; 2024 Direkt. Built in Ireland 🇮🇪
+    </div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, input').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+    });
+
+    // ── JOBS ENGINE ──────────────────────────────────────────────
+    let allJobs = [];
+
+    async function fetchJobs() {
+      try {
+        const res = await fetch('/api/jobs');
+        if (!res.ok) throw new Error('Failed to fetch');
+        const data = await res.json();
+        allJobs = data.jobs;
+        updateNavCount(allJobs.length);
+        renderJobs(allJobs);
+      } catch (err) {
+        document.getElementById('jobs-grid').innerHTML =
+          '<div class="jobs-error">Could not load listings. Please try again later.</div>';
+        document.getElementById('results-count').textContent = '';
+      }
+    }
+
+    function updateNavCount(count) {
+      document.getElementById('nav-count').textContent = count;
+    }
+
+    function renderJobs(jobs) {
+      const grid = document.getElementById('jobs-grid');
+      const countLabel = document.getElementById('results-count');
+
+      if (jobs.length === 0) {
+        grid.innerHTML = '<div class="jobs-empty">No listings match your search.</div>';
+        countLabel.innerHTML = '<span>0</span> results found';
+        return;
+      }
+
+      countLabel.innerHTML = `Showing <span>${jobs.length}</span> live listing${jobs.length !== 1 ? 's' : ''}`;
+
+      grid.innerHTML = jobs.map(job => `
+      <div class="job-card">
+        <div class="job-card-header">
+          <div class="job-logo-container">
+            ${job.logo ? `<img src="${job.logo}" alt="${escapeHtml(job.company)} logo" class="job-logo">` : `<div class="job-logo-placeholder">${escapeHtml(job.company.charAt(0))}</div>`}
+          </div>
+          <button class="save-btn">Save 🔖</button>
+        </div>
+        
+        <div class="job-card-body">
+          <div class="job-company-row">
+            <span class="job-company">${escapeHtml(job.company)}</span>
+            <span class="job-date"> • ${getTimeAgo(job.dateAdded)}</span>
+          </div>
+          <h3 class="job-title">${escapeHtml(job.title)}</h3>
+          <div class="job-tags">
+            ${job.roleType ? `<span class="job-tag">${escapeHtml(job.roleType)}</span>` : ''}
+          </div>
+        </div>
+
+        <div class="job-card-footer">
+          <div class="job-location">${escapeHtml(job.location || 'Ireland')}</div>
+          <a href="${job.url}" target="_blank" rel="noopener noreferrer" class="apply-btn">Apply now</a>
+        </div>
+      </div>
+    `).join('');
+
+      // Re-attach cursor listeners to new cards
+      document.querySelectorAll('.job-card, .apply-btn, .save-btn').forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+      });
+    }
+
+    function getTimeAgo(dateString) {
+      if (!dateString) return 'Recently';
+      const now = new Date();
+      const date = new Date(dateString);
+      const diffTime = Math.abs(now - date);
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+      if (diffDays === 0) return 'Today';
+      if (diffDays === 1) return 'Yesterday';
+      if (diffDays < 7) return `${diffDays} days ago`;
+      if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
+      return `${Math.floor(diffDays / 30)} months ago`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function triggerSearch() {
+      filterJobs();
+      document.getElementById('jobs').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterJobs() {
+      if (!allJobs) return;
+
+      const roleSearch = document.getElementById('role-search').value.toLowerCase().trim();
+      const locationSearch = document.getElementById('location-search').value.toLowerCase().trim();
+
+      const filtered = allJobs.filter(job => {
+        const title = (job.title || '').toLowerCase();
+        const company = (job.company || '').toLowerCase();
+        const jobLocation = (job.location || '').toLowerCase();
+
+        const matchesRole = !roleSearch || title.includes(roleSearch) || company.includes(roleSearch);
+        const matchesLocation = !locationSearch || jobLocation.includes(locationSearch);
+
+        return matchesRole && matchesLocation;
+      });
+
+      renderJobs(filtered);
+    }
+
+    // Input event listeners for real-time filtering if desired
+    document.getElementById('role-search').addEventListener('input', filterJobs);
+    document.getElementById('location-search').addEventListener('input', filterJobs);
+
+    document.getElementById('clear-filters').addEventListener('click', () => {
+      document.getElementById('role-search').value = '';
+      document.getElementById('location-search').value = '';
+      renderJobs(allJobs);
+    });
+
+    // Initial fetch
+    fetchJobs();
+  </script>
+</body>
+
+</html>
